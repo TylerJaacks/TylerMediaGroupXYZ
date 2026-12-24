@@ -1,105 +1,42 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
+    <head>
+        <title>Tyler Media Group LLC.</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div class="site-shell">
+            <nav aria-label="Primary navigation">
+                <a href="#home" data-page="home">Home</a>
+                <a href="#projects" data-page="projects">Projects</a>
+                <a href="#about" data-page="about">About</a>
+                <a class="settings" href="#settings" data-page="settings" aria-label="Settings">
+                    <i class="fa-solid fa-gear" aria-hidden="true"></i>
+                </a>
+            </nav>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="index.css">
-    <link rel="stylesheet" href="https://unpkg.com/98.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.6.347/pdf.min.js"></script>
-    <title>Tyler Media Group</title>
+            <main>
+                <section class="page active" id="home">
+                    <h1>Welcome</h1>
+                    <p>Coming soon.</p>
+                </section>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const tabs = document.querySelectorAll('menu[role="tablist"] li[role="tab"]');
-            const tabPanels = document.querySelectorAll('.tabs [role="tabpanel"]');
+                <section class="page embedded-page" id="projects">
+                    <iframe src="pages/projects/projects.html" title="Projects"></iframe>
+                </section>
 
-            tabs.forEach((tab, index) => {
-                tab.addEventListener('click', (event) => {
-                    event.preventDefault();
+                <section class="page embedded-page" id="about">
+                    <iframe src="pages/about/about.html" title="About"></iframe>
+                </section>
 
-                    tabs.forEach(t => t.setAttribute('aria-selected', 'false'));
-                    tabPanels.forEach(panel => panel.hidden = true);
-
-                    tab.setAttribute('aria-selected', 'true');
-                    tabPanels[index].hidden = false;
-                });
-            });
-        });
-
-        var loadingTask = pdfjsLib.getDocument('resume.pdf');
-
-        loadingTask.promise.then(function (pdf) {
-            console.log('PDF loaded');
-
-            // Fetch the first page
-            var pageNumber = 1;
-            pdf.getPage(pageNumber).then(function (page) {
-                console.log('Page loaded');
-
-                var scale = 1.5;
-                var viewport = page.getViewport({ scale: scale });
-
-                // Prepare canvas using PDF page dimensions
-                var canvas = document.getElementById('pdf-canvas');
-                var context = canvas.getContext('2d');
-                canvas.height = viewport.height;
-                canvas.width = viewport.width;
-
-                // Render PDF page into canvas context
-                var renderContext = {
-                    canvasContext: context,
-                    viewport: viewport
-                };
-                var renderTask = page.render(renderContext);
-                renderTask.promise.then(function () {
-                    console.log('Page rendered');
-                });
-            });
-        }, function (reason) {
-            // PDF loading error
-            console.error(reason);
-        });
-    </script>
-
-<body>
-    <div class="window about-window">
-        <div class="title-bar">
-            <div class="title-bar-text">
-                Tyler Media Group
-            </div>
+                <section class="page embedded-page" id="settings">
+                    <iframe src="pages/settings/settings.html" title="Settings"></iframe>
+                </section>
+            </main>
         </div>
-        <div class="window-body">
-
-
-            <menu role="tablist">
-                <li role="tab" aria-selected="true"><a href="#tabs">About me</a></li>
-                <li role="tab"><a href="#tabs">Resume</a></li>
-                <li role="tab"><a href="#tabs">Cydia</a></li>
-            </menu>
-
-            <div class="tabs">
-                <div class="window selected" role="tabpanel">
-                    <div class="window-body">
-                        <p><b>Name:</b> Tyler Jaacks</p>
-                        <p><b>Pronouns:</b> He/Him/His</p>
-                        <p><b>Languages:</b> English, Japanese (Beginner)</p>
-                    </div>
-                </div>
-                <div class="window" role="tabpanel" hidden>
-                    <div class="window-body">
-                        <canvas id="pdf-canvas"></canvas>
-                    </div>
-                </div>
-                <div class="window" role="tabpanel" hidden>
-                    <div class="window-body">
-                        <p>If you are looking for my Cydia repository, click go to Cydia.</p>
-                        <button onclick="window.location.href='https://tylermediagroup.xyz/cydia'">Go to Cydia</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</body>
-
+        <script src="script.js"></script>
+    </body>
 </html>
