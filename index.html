@@ -1,3 +1,42 @@
-<html>
-    
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Tyler Media Group LLC.</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div class="site-shell">
+            <nav aria-label="Primary navigation">
+                <a href="#home" data-page="home">Home</a>
+                <a href="#projects" data-page="projects">Projects</a>
+                <a href="#about" data-page="about">About</a>
+                <a class="settings" href="#settings" data-page="settings" aria-label="Settings">
+                    <i class="fa-solid fa-gear" aria-hidden="true"></i>
+                </a>
+            </nav>
+
+            <main>
+                <section class="page active" id="home">
+                    <h1>Welcome</h1>
+                    <p>Coming soon.</p>
+                </section>
+
+                <section class="page embedded-page" id="projects">
+                    <iframe src="pages/projects/projects.html" title="Projects"></iframe>
+                </section>
+
+                <section class="page embedded-page" id="about">
+                    <iframe src="pages/about/about.html" title="About"></iframe>
+                </section>
+
+                <section class="page embedded-page" id="settings">
+                    <iframe src="pages/settings/settings.html" title="Settings"></iframe>
+                </section>
+            </main>
+        </div>
+        <script src="script.js"></script>
+    </body>
 </html>
