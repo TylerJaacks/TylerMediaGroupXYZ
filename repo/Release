@@ -6,3 +6,16 @@ Codename: ios
 Architectures: iphoneos-arm iphoneos-arm64
 Components: main
 Description: Tyler Media Group iOS tweak repository
+Date: Sat, 26 Dec 2026 17:36:25 UTC
+MD5Sum:
+ d963fb348a4b43db0b378f3e89ce238e 600 Packages
+ 3e93dff6385f18351e46e7241cbfd774 407 Packages.gz
+ e377dcb511857009e49443f96e1ca727 451 Packages.bz2
+SHA1:
+ 59d57bbbcc4845d779ff09cd21d1d724c625c869 600 Packages
+ 2c9e4d06a25209840a2b43e3b797d1cabc5da5f7 407 Packages.gz
+ 13fd5f39e53882debb60c546dbf0135fadaceb36 451 Packages.bz2
+SHA256:
+ 5db50f07426d916da038083f3ce8989e7bc43fa4bfecc66caff966049ddbfb75 600 Packages
+ 2a452b4057d0a9a5a7377e163b16b3b3c9ac0fe7298b3f47c824795f8a97c414 407 Packages.gz
+ acf38357ecad383561d990123349f6917eb236566d4a7f94cb68c02c08156244 451 Packages.bz2

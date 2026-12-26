@@ -1,0 +1,66 @@
+name: Update Cydia repo
+
+# Fills tylermediagroup.xyz/repo with the tweak packages (.deb) published as
+# GitHub releases in the repositories listed in SOURCES, then rebuilds the
+# Cydia index (Packages, Packages.gz, Packages.bz2, Release) and the package
+# list on repo/index.html, and commits the result. GitHub Pages publishes it.
+#
+# Runs once a day, by hand (Actions > Update Cydia repo > Run workflow), and
+# straight away when a source repository sends a "tweak-release" event.
+
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [tweak-release]
+  schedule:
+    - cron: "17 6 * * *"
+  push:
+    branches: [main]
+    paths:
+      - repo/debs/**
+      - .github/scripts/build-cydia-repo.py
+      - .github/workflows/update-cydia-repo.yml
+
+permissions:
+  contents: write
+
+concurrency: update-cydia-repo
+
+env:
+  # Repositories whose releases carry .deb packages, separated by spaces.
+  SOURCES: TylerJaacks/ClassicTube
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Packages from earlier releases stay in repo/debs, so older versions
+      # remain installable. Delete a file there to withdraw it.
+      - name: Download the packages from the latest releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p repo/debs
+          for source in $SOURCES; do
+            echo "Latest release of $source:"
+            gh release download --repo "$source" --pattern '*.deb' --dir repo/debs --skip-existing
+          done
+          ls -l repo/debs
+
+      - name: Rebuild the index
+        run: python3 .github/scripts/build-cydia-repo.py repo
+
+      - name: Commit the changes
+        run: |
+          git add repo
+          if git diff --cached --quiet; then
+            echo "The repo is already up to date." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update Cydia repo packages"
+          git push
+          git show --stat --format= HEAD | tee -a "$GITHUB_STEP_SUMMARY"
